@@ -1,0 +1,4 @@
+west:
+  command: /home/nd/zephyrproject/.venv/bin/west build -b lpcxpresso55s69/lpc55s69/cpu0
+  topdir: /home/nd/zephyrproject
+  version: 1.5.0

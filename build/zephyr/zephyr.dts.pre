@@ -1,0 +1,1300 @@
+# 0 "/home/nd/zephyrproject/zephyr/misc/empty_file.c"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts" 1
+
+
+
+
+
+
+/dts-v1/;
+
+# 1 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 1 3 4
+
+
+
+
+
+
+# 1 "/home/nd/zephyrproject/zephyr/dts/common/mem.h" 1 3 4
+# 8 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/dts/common/freq.h" 1 3 4
+# 9 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/dts/arm/armv8-m.dtsi" 1 3 4
+
+
+# 1 "/home/nd/zephyrproject/zephyr/dts/common/skeleton.dtsi" 1 3 4
+# 9 "/home/nd/zephyrproject/zephyr/dts/common/skeleton.dtsi" 3 4
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ chosen {};
+
+ aliases {};
+};
+# 4 "/home/nd/zephyrproject/zephyr/dts/arm/armv8-m.dtsi" 2 3 4
+
+/ {
+ soc {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  compatible = "simple-bus";
+  interrupt-parent = <&nvic>;
+  ranges;
+
+  nvic: interrupt-controller@e000e100 {
+   #address-cells = <1>;
+   compatible = "arm,v8m-nvic";
+   reg = <0xe000e100 0xc00>;
+   interrupt-controller;
+   #interrupt-cells = <2>;
+  };
+
+  systick: timer@e000e010 {
+   compatible = "arm,armv8m-systick";
+   reg = <0xe000e010 0x10>;
+  };
+ };
+};
+# 10 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/gpio/gpio.h" 1 3 4
+# 11 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/i2c/i2c.h" 1 3 4
+# 12 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+
+/ {
+ soc {
+  sram: sram@14000000 {
+   ranges = <0x4000000 0x14000000 0x20000000>;
+  };
+
+  peripheral: peripheral@50000000 {
+   ranges = <0x0 0x50000000 0x10000000>;
+
+   iap: flash-controller@34000 {
+    ranges = <0x0 0x10000000 0x3020000>;
+   };
+  };
+ };
+};
+
+# 1 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 1 3 4
+# 10 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 1 3 4
+# 9 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 1 3 4
+# 19 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 1 3 4
+# 34 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 1 3 4
+# 18 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 1 3 4
+# 1465 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_listify.h" 1 3 4
+# 1466 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 2 3 4
+# 19 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 203 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal_is_eq.h" 1 3 4
+# 204 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 234 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_inc.h" 1 3 4
+# 235 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_dec.h" 1 3 4
+# 238 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_x2.h" 1 3 4
+# 241 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 35 "/home/nd/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 2 3 4
+# 20 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 2 3 4
+# 10 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 2 3 4
+# 11 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/mcux_lpc_syscon_clock.h" 1 3 4
+# 12 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+
+
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/inputmux/inputmux_trigger_ports.h" 1 3 4
+# 15 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/memory-attr/memory-attr-arm.h" 1 3 4
+# 11 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/memory-attr/memory-attr-arm.h" 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/memory-attr/memory-attr.h" 1 3 4
+# 12 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/memory-attr/memory-attr-arm.h" 2 3 4
+# 16 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/dts/arm/armv8-m.dtsi" 1 3 4
+
+
+# 1 "/home/nd/zephyrproject/zephyr/dts/common/skeleton.dtsi" 1 3 4
+# 9 "/home/nd/zephyrproject/zephyr/dts/common/skeleton.dtsi" 3 4
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ chosen {};
+
+ aliases {};
+};
+# 4 "/home/nd/zephyrproject/zephyr/dts/arm/armv8-m.dtsi" 2 3 4
+
+/ {
+ soc {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  compatible = "simple-bus";
+  interrupt-parent = <&nvic>;
+  ranges;
+
+  nvic: interrupt-controller@e000e100 {
+   #address-cells = <1>;
+   compatible = "arm,v8m-nvic";
+   reg = <0xe000e100 0xc00>;
+   interrupt-controller;
+   #interrupt-cells = <2>;
+  };
+
+  systick: timer@e000e010 {
+   compatible = "arm,armv8m-systick";
+   reg = <0xe000e010 0x10>;
+  };
+ };
+};
+# 17 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/nxp_syscon_reset_common.h" 1 3 4
+# 18 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 2 3 4
+
+/ {
+ aliases {
+  watchdog0 = &wwdt0;
+ };
+
+ chosen {
+  zephyr,flash-controller = &iap;
+ };
+
+ cpus: cpus {
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  cpu@0 {
+   compatible = "arm,cortex-m33f";
+   reg = <0>;
+   #address-cells = <1>;
+   #size-cells = <1>;
+   cpu-power-states = <&sleep>;
+
+   mpu: mpu@e000ed90 {
+    compatible = "arm,armv8m-mpu";
+    reg = <0xe000ed90 0x40>;
+   };
+  };
+
+  cpu@1 {
+   compatible = "arm,cortex-m33";
+   reg = <1>;
+  };
+
+  power-states {
+   sleep: sleep {
+    compatible = "zephyr,power-state";
+    power-state-name = "runtime-idle";
+    min-residency-us = <4>;
+    exit-latency-us = <4>;
+   };
+  };
+ };
+};
+
+&sram {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ sramx: memory@4000000 {
+  compatible = "mmio-sram";
+  reg = <0x4000000 ((32) * 1024)>;
+ };
+# 78 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 3 4
+ sram0: memory@20000000 {
+  compatible = "mmio-sram";
+  reg = <0x20000000 ((64) * 1024)>;
+ };
+
+ sram1: memory@20010000 {
+  compatible = "mmio-sram";
+  reg = <0x20010000 ((64) * 1024)>;
+ };
+
+ sram2: memory@20020000 {
+  compatible = "mmio-sram";
+  reg = <0x20020000 ((64) * 1024)>;
+ };
+
+ sram3: memory@20030000 {
+  compatible = "mmio-sram";
+  reg = <0x20030000 ((64) * 1024)>;
+ };
+
+ sram4: memory@20040000 {
+  compatible = "mmio-sram";
+  reg = <0x20040000 ((16) * 1024)>;
+ };
+};
+
+&peripheral {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ usb_sram: memory@100000 {
+  compatible = "zephyr,memory-region", "mmio-sram";
+  reg = <0x100000 ((16) * 1024)>;
+  zephyr,memory-region = "USB_SRAM";
+  zephyr,memory-attr = <(((1UL << (0))) << (20))>;
+ };
+
+ syscon: syscon@0 {
+  compatible = "nxp,lpc-syscon";
+  reg = <0x0 0x1000>;
+  #clock-cells = <1>;
+
+  reset: reset {
+   compatible = "nxp,lpc-syscon-reset";
+   #reset-cells = <1>;
+  };
+ };
+
+ iap: flash-controller@34000 {
+  compatible = "nxp,iap-fmc55";
+  reg = <0x34000 0x1000>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+  status = "disabled";
+
+  flash0: flash@0 {
+   compatible = "soc-nv-flash";
+   reg = <0x0 ((630) * 1024)>;
+   erase-block-size = <512>;
+   write-block-size = <512>;
+  };
+
+  flash_reserved: flash@9d800 {
+   compatible = "soc-nv-flash";
+   reg = <0x9d800 ((9) * 1024)>;
+   status = "disabled";
+  };
+
+  uuid: flash@9fc70 {
+   compatible = "nxp,lpc-uid";
+   reg = <0x9fc70 0x10>;
+  };
+
+  boot_rom: flash@3000000 {
+   compatible = "soc-nv-flash";
+   reg = <0x3000000 ((128) * 1024)>;
+  };
+ };
+
+ iocon: iocon@1000 {
+  compatible = "nxp,lpc-iocon";
+  reg = <0x1000 0x100>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+  ranges = <0x0 0x1000 0x100>;
+
+  pinctrl: pinctrl {
+   compatible = "nxp,lpc-iocon-pinctrl";
+  };
+ };
+
+ gpio: gpio@8c000 {
+  compatible = "nxp,lpc-gpio";
+  reg = <0x8c000 0x2488>;
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  gpio0: gpio@0 {
+   compatible = "nxp,lpc-gpio-port";
+   reg = <0>;
+   int-source = "pint";
+   gpio-controller;
+   #gpio-cells = <2>;
+  };
+
+  gpio1: gpio@1 {
+   compatible = "nxp,lpc-gpio-port";
+   reg = <1>;
+   int-source = "pint";
+   gpio-controller;
+   #gpio-cells = <2>;
+  };
+ };
+
+ gint0: gint@2000 {
+  compatible = "nxp,gint";
+  reg = <0x2000 0x1000>;
+  interrupts = <2 2>;
+  resets = <&reset ((0 << 16) | 19)>;
+  status = "disabled";
+ };
+
+ gint1: gint@3000 {
+  compatible = "nxp,gint";
+  reg = <0x3000 0x1000>;
+  interrupts = <3 2>;
+  resets = <&reset ((0 << 16) | 19)>;
+  status = "disabled";
+ };
+
+ pint: pint@4000 {
+  compatible = "nxp,pint";
+  reg = <0x4000 0x1000>;
+  interrupt-controller;
+  #interrupt-cells = <1>;
+  #address-cells = <0>;
+  interrupts = <4 2>, <5 2>, <6 2>, <7 2>,
+        <32 2>, <33 2>, <34 2>, <35 2>;
+  num-lines = <8>;
+  num-inputs = <64>;
+ };
+
+ dma0: dma-controller@82000 {
+  compatible = "nxp,lpc-dma";
+  reg = <0x82000 0x1000>;
+  interrupts = <1 0>;
+  dma-channels = <23>;
+  nxp,dma-num-of-otrigs = <4>;
+  nxp,dma-otrig-base-address = <0x16000000>;
+  nxp,dma-itrig-base-address = <0x0E00000F>;
+  status = "disabled";
+  #dma-cells = <1>;
+ };
+
+ dma1: dma-controller@a7000 {
+  compatible = "nxp,lpc-dma";
+  reg = <0xa7000 0x1000>;
+  interrupts = <58 0>;
+  dma-channels = <10>;
+  nxp,dma-num-of-otrigs = <4>;
+  nxp,dma-otrig-base-address = <0x24000002>;
+  nxp,dma-itrig-base-address = <0x20000008>;
+  status = "disabled";
+  #dma-cells = <1>;
+ };
+
+ mailbox0: mailbox@8b000 {
+  compatible = "nxp,lpc-mailbox";
+  reg = <0x8b000 0xec>;
+  interrupts = <31 0>;
+  resets = <&reset ((0 << 16) | 26)>;
+  status = "disabled";
+ };
+
+ flexcomm0: flexcomm@86000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x86000 0x1000>;
+  interrupts = <14 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x00))>;
+  resets = <&reset ((1 << 16) | 11)>;
+  dmas = <&dma0 4>, <&dma0 5>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm1: flexcomm@87000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x87000 0x1000>;
+  interrupts = <15 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x01))>;
+  resets = <&reset ((1 << 16) | 12)>;
+  dmas = <&dma0 6 &dma0 7>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm2: flexcomm@88000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x88000 0x1000>;
+  interrupts = <16 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x02))>;
+  resets = <&reset ((1 << 16) | 13)>;
+  dmas = <&dma0 10 &dma0 11>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm3: flexcomm@89000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x89000 0x1000>;
+  interrupts = <17 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x03))>;
+  resets = <&reset ((1 << 16) | 14)>;
+  dmas = <&dma0 8 &dma0 9>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm4: flexcomm@8a000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x8a000 0x1000>;
+  interrupts = <18 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x04))>;
+  resets = <&reset ((1 << 16) | 15)>;
+  dmas = <&dma0 12 &dma0 13>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm5: flexcomm@96000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x96000 0x1000>;
+  interrupts = <19 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x05))>;
+  resets = <&reset ((1 << 16) | 16)>;
+  dmas = <&dma0 14 &dma0 15>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm6: flexcomm@97000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x97000 0x1000>;
+  interrupts = <20 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x06))>;
+  resets = <&reset ((1 << 16) | 17)>;
+  dmas = <&dma0 16 &dma0 17>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ flexcomm7: flexcomm@98000 {
+  compatible = "nxp,lpc-flexcomm";
+  reg = <0x98000 0x1000>;
+  interrupts = <21 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x07))>;
+  resets = <&reset ((1 << 16) | 18)>;
+  dmas = <&dma0 18 &dma0 19>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+ };
+
+ sdif: sdif@9b000 {
+  compatible = "nxp,lpc-sdif";
+  reg = <0x9b000 0x1000>;
+  interrupts = <42 0>;
+  clocks = <&syscon ((0x05 << 8) | (0x00))>;
+  status = "disabled";
+ };
+
+ hs_lspi: spi@9f000 {
+  compatible = "nxp,lpc-spi";
+# 358 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi" 3 4
+  reg = <0x9f000 0x1000>;
+  interrupts = <59 0>;
+  clocks = <&syscon ((0x01 << 8) | (0x0E))>;
+  resets = <&reset ((2 << 16) | 28)>;
+  dmas = <&dma0 2 &dma0 3>;
+  dma-names = "rx", "tx";
+  status = "disabled";
+  #address-cells = <1>;
+  #size-cells = <0>;
+ };
+
+ rng: rng@3a000 {
+  compatible = "nxp,lpc-rng";
+  reg = <0x3a000 0x1000>;
+  status = "okay";
+ };
+
+ wwdt0: watchdog@c000 {
+  compatible = "nxp,lpc-wwdt";
+  reg = <0xc000 0x1000>;
+  clocks = <&syscon ((0x26 << 8) | (0x00))>;
+  interrupts = <0 0>;
+  status = "disabled";
+  clk-divider = <1>;
+ };
+
+ adc0: adc@a0000 {
+  compatible = "nxp,lpc-lpadc";
+  reg = <0xa0000 0x1000>;
+  interrupts = <22 0>;
+  status = "disabled";
+  clk-divider = <8>;
+  clk-source = <0>;
+  voltage-ref = <1>;
+  calibration-average = <128>;
+  power-level = <0>;
+  offset-value-a = <10>;
+  offset-value-b = <10>;
+  #io-channel-cells = <1>;
+  clocks = <&syscon ((0x0F << 8) | (0x00))>;
+ };
+
+ usbfs: usbfs@84000 {
+  compatible = "nxp,lpcip3511";
+  reg = <0x84000 0x1000>;
+  interrupts = <28 1>;
+  num-bidir-endpoints = <5>;
+  maximum-speed = "full-speed";
+  status = "disabled";
+ };
+
+ usbhs: usbhs@94000 {
+  compatible = "nxp,lpcip3511";
+  reg = <0x94000 0x1000>;
+  interrupts = <47 1>;
+  num-bidir-endpoints = <6>;
+  status = "disabled";
+ };
+
+ usbhfs: usbhfs@a2000 {
+  compatible = "nxp,uhc-ohci";
+  reg = <0xa2000 0x1000>;
+  interrupts = <28 1>;
+  maximum-speed = "full-speed";
+  status = "disabled";
+ };
+
+ usbhhs: usbhhs@a3000 {
+  compatible = "nxp,uhc-ip3516hs";
+  reg = <0xa3000 0x1000>;
+  interrupts = <47 1>;
+  status = "disabled";
+ };
+
+ usbphy1: usbphy@38000 {
+  compatible = "nxp,usbphy";
+  reg = <0x38000 0x1000>;
+  status = "disabled";
+ };
+
+ ctimer0: ctimer@8000 {
+  compatible = "nxp,lpc-ctimer";
+  reg = <0x8000 0x1000>;
+  interrupts = <10 0>;
+  status = "disabled";
+  clk-source = <3>;
+  clocks = <&syscon 0>;
+  mode = <0>;
+  input = <0>;
+  prescale = <0>;
+ };
+
+ ctimer1: ctimer@9000 {
+  compatible = "nxp,lpc-ctimer";
+  reg = <0x9000 0x1000>;
+  interrupts = <11 0>;
+  status = "disabled";
+  clk-source = <3>;
+  clocks = <&syscon 1>;
+  mode = <0>;
+  input = <0>;
+  prescale = <0>;
+ };
+
+ ctimer2: ctimer@28000 {
+  compatible = "nxp,lpc-ctimer";
+  reg = <0x28000 0x1000>;
+  interrupts = <36 0>;
+  status = "disabled";
+  clk-source = <3>;
+  clocks = <&syscon 2>;
+  mode = <0>;
+  input = <0>;
+  prescale = <0>;
+ };
+
+ ctimer3: ctimer@29000 {
+  compatible = "nxp,lpc-ctimer";
+  reg = <0x29000 0x1000>;
+  interrupts = <13 0>;
+  status = "disabled";
+  clk-source = <3>;
+  clocks = <&syscon 3>;
+  mode = <0>;
+  input = <0>;
+  prescale = <0>;
+ };
+
+ ctimer4: ctimer@2a000 {
+  compatible = "nxp,lpc-ctimer";
+  reg = <0x2a000 0x1000>;
+  interrupts = <37 0>;
+  status = "disabled";
+  clk-source = <3>;
+  clocks = <&syscon 4>;
+  mode = <0>;
+  input = <0>;
+  prescale = <0>;
+ };
+
+ sc_timer: pwm@85000 {
+  compatible = "nxp,sctimer-pwm";
+  reg = <0x85000 0x1000>;
+  interrupts = <12 0>;
+  status = "disabled";
+  clocks = <&syscon ((0x09 << 8) | (0x00))>;
+  prescaler = <2>;
+  #pwm-cells = <3>;
+ };
+
+ rtc: rtc@2c000 {
+  compatible = "nxp,lpc-rtc";
+  reg = <0x2c000 0x1000>;
+  interrupts = <29 0>;
+  status = "disabled";
+
+  rtc_highres: rtc_highres {
+   compatible = "nxp,lpc-rtc-highres";
+   status = "disabled";
+  };
+
+  counter_rtc: counter_rtc {
+   compatible = "zephyr,rtc-counter";
+   alarms-count = <1>;
+   status = "disabled";
+  };
+ };
+
+ mrt: mrt@d000 {
+  compatible = "nxp,mrt";
+  reg = <0xd000 0x100>;
+  interrupts = <9 0>;
+  num-channels = <4>;
+  num-bits = <24>;
+  clocks = <&syscon ((0x0B << 8) | (0x00))>;
+  resets = <&reset ((1 << 16) | 0)>;
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  mrt_channel0: mrt_channel@0 {
+   compatible = "nxp,mrt-channel";
+   reg = <0>;
+   status = "disabled";
+  };
+
+  mrt_channel1: mrt_channel@1 {
+   compatible = "nxp,mrt-channel";
+   reg = <1>;
+   status = "disabled";
+  };
+
+  mrt_channel2: mrt_channel@2 {
+   compatible = "nxp,mrt-channel";
+   reg = <2>;
+   status = "disabled";
+  };
+
+  mrt_channel3: mrt_channel@3 {
+   compatible = "nxp,mrt-channel";
+   reg = <3>;
+   status = "disabled";
+  };
+ };
+};
+
+&nvic {
+ arm,num-irq-priority-bits = <3>;
+};
+# 30 "/home/nd/zephyrproject/zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi" 2 3 4
+
+
+
+
+
+&iap {
+ status = "okay";
+};
+# 10 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts" 2
+# 1 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi" 1
+
+
+
+
+
+
+# 1 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi" 1
+# 9 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi"
+# 1 "/home/nd/zephyrproject/modules/hal/nxp/dts/nxp/lpc/LPC55S69JBD100-pinctrl.h" 1 3 4
+# 10 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi" 2
+
+&pinctrl {
+ pinmux_flexcomm0_usart: pinmux_flexcomm0_usart {
+  group0 {
+   pinmux = <(((30 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((1) & 0xF) << 0))>,
+     <(((29 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((1) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+
+ pinmux_flexcomm2_usart: pinmux_flexcomm2_usart {
+  group0 {
+   pinmux = <(((56 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((1) & 0xF) << 0))>,
+     <(((27 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((1) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_flexcomm4_i2c: pinmux_flexcomm4_i2c {
+  group0 {
+   pinmux = <(((52 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((5) & 0xF) << 0))>,
+     <(((53 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((5) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_flexcomm6_i2s: pinmux_flexcomm6_i2s {
+  group0 {
+   pinmux = <(((45 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>;
+   bias-pull-up;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_flexcomm7_i2s: pinmux_flexcomm7_i2s {
+  group0 {
+   pinmux = <(((19 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>,
+     <(((20 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>,
+     <(((21 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>,
+     <(((63 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((1) & 0xF) << 0))>;
+   bias-pull-up;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_hs_lspi_default: pinmux_hs_lspi_default {
+  group0 {
+   pinmux = <(((33 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((5) & 0xF) << 0))>,
+     <(((34 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((6) & 0xF) << 0))>,
+     <(((35 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((6) & 0xF) << 0))>,
+     <(((26 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((9) & 0xF) << 0))>;
+   bias-pull-up;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_lpadc0: pinmux_lpadc0 {
+  group0 {
+   pinmux = <(((23 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((0) & 0xF) << 0))>,
+     <(((16 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((0) & 0xF) << 0))>,
+     <(((40 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((0) & 0xF) << 0))>,
+     <(((41 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((0) & 0xF) << 0))>;
+   slew-rate = "standard";
+   nxp,analog-mode;
+  };
+ };
+
+ pinmux_sctimer_default: pinmux_sctimer_default {
+  group0 {
+   pinmux = <(((15 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((4) & 0xF) << 0))>,
+     <(((36 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((4) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+
+ pinmux_sdif_default: pinmux_sdif_default {
+  group0 {
+   pinmux = <(((24 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((25 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((31 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((7 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((8 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((9 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((2) & 0xF) << 0))>,
+     <(((32 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((2) & 0xF) << 0))>;
+   slew-rate = "fast";
+  };
+
+  group1 {
+   pinmux = <(((15 & 0xFFF) << 20) | (((0x2) & 0x3) << 18) | (((5) & 0xF) << 0))>,
+     <(((17 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((2) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_usbfs: pinmux_usbfs {
+  group0 {
+   pinmux = <(((22 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_usbhfs: pinmux_usbhfs {
+  group0 {
+   pinmux = <(((22 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>,
+     <(((28 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((7) & 0xF) << 0))>,
+     <(((44 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((4) & 0xF) << 0))>;
+   bias-pull-up;
+   slew-rate = "standard";
+  };
+ };
+
+ pinmux_usbhhs: pinmux_usbhhs {
+  group0 {
+   pinmux = <(((62 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((4) & 0xF) << 0))>,
+     <(((61 & 0xFFF) << 20) | (((0x0) & 0x3) << 18) | (((4) & 0xF) << 0))>;
+   bias-pull-up;
+   slew-rate = "standard";
+  };
+ };
+};
+# 8 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi" 2
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/gpio/arduino-header-r3.h" 1 3 4
+# 9 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi" 2
+
+/ {
+ aliases {
+  led0 = &red_led;
+  led1 = &green_led;
+  led2 = &blue_led;
+  spi-8 = &hs_lspi;
+  usart-0 = &flexcomm0;
+ };
+
+ leds {
+  compatible = "gpio-leds";
+
+  green_led: led_1 {
+   gpios = <&gpio1 7 (1 << 0)>;
+   label = "User LD2";
+   status = "disabled";
+  };
+
+  blue_led: led_2 {
+   gpios = <&gpio1 4 (1 << 0)>;
+   label = "User LD3";
+   status = "disabled";
+  };
+
+  red_led: led_3 {
+   gpios = <&gpio1 6 (1 << 0)>;
+   label = "User LD4";
+   status = "disabled";
+  };
+ };
+
+ mikrobus_header: mikrobus-connector {
+  compatible = "mikro-bus";
+  #gpio-cells = <2>;
+  gpio-map-mask = <0xffffffff 0xffffffc0>;
+  gpio-map-pass-thru = <0 0x3f>;
+  gpio-map = <0 0 &gpio0 16 0>,
+
+      <2 0 &gpio1 1 0>,
+      <3 0 &gpio1 2 0>,
+      <4 0 &gpio1 3 0>,
+      <5 0 &gpio0 26 0>,
+
+
+      <6 0 &gpio1 5 0>,
+      <7 0 &gpio1 18 0>,
+      <8 0 &gpio1 24 0>,
+      <9 0 &gpio0 27 0>,
+      <10 0 &gpio1 20 0>,
+      <11 0 &gpio1 21 0>;
+
+
+ };
+
+ arduino_header: arduino-connector {
+  compatible = "arduino-header-r3";
+  #gpio-cells = <2>;
+  gpio-map-mask = <0xffffffff 0xffffffc0>;
+  gpio-map-pass-thru = <0 0x3f>;
+  gpio-map = <0 0 &gpio0 16 0>,
+      <1 0 &gpio0 23 0>,
+      <2 0 &gpio0 0 0>,
+      <3 0 &gpio1 31 0>,
+      <4 0 &gpio0 13 0>,
+      <5 0 &gpio0 14 0>,
+      <6 0 &gpio1 24 0>,
+      <7 0 &gpio0 27 0>,
+      <8 0 &gpio0 15 0>,
+      <9 0 &gpio1 6 0>,
+      <10 0 &gpio1 7 0>,
+      <11 0 &gpio1 4 0>,
+      <12 0 &gpio1 10 0>,
+      <13 0 &gpio1 9 0>,
+      <14 0 &gpio1 8 0>,
+      <15 0 &gpio1 5 0>,
+      <16 0 &gpio1 1 0>,
+      <17 0 &gpio0 26 0>,
+      <18 0 &gpio1 3 0>,
+      <19 0 &gpio1 2 0>,
+      <20 0 &gpio1 21 0>,
+      <21 0 &gpio1 20 0>;
+ };
+
+ reserved-memory {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  ranges;
+
+
+  secure_ram: partition@20000000 {
+   label = "secure-memory";
+   reg = <0x20000000 ((136) * 1024)>;
+  };
+
+  non_secure_ram: partition@20022000 {
+   label = "non-secure-memory";
+   reg = <0x20022000 ((136) * 1024)>;
+  };
+ };
+};
+
+&flexcomm0 {
+ compatible = "nxp,lpc-usart";
+ current-speed = <115200>;
+};
+
+&flash0 {
+ partitions {
+  compatible = "fixed-partitions";
+  #address-cells = <1>;
+  #size-cells = <1>;
+
+  boot_partition: partition@0 {
+   label = "mcuboot";
+   reg = <0x00000000 ((32) * 1024)>;
+   read-only;
+  };
+
+  slot0_partition: partition@8000 {
+   label = "image-0";
+   reg = <0x00008000 ((160) * 1024)>;
+  };
+
+  slot0_ns_partition: partition@30000 {
+   label = "image-0-nonsecure";
+   reg = <0x00030000 ((96) * 1024)>;
+  };
+
+  slot1_partition: partition@48000 {
+   label = "image-1";
+   reg = <0x00048000 ((160) * 1024)>;
+  };
+
+  slot1_ns_partition: partition@70000 {
+   label = "image-1-nonsecure";
+   reg = <0x00070000 ((96) * 1024)>;
+  };
+
+
+
+
+
+  storage_partition: partition@88000 {
+   label = "storage";
+   reg = <0x00088000 ((50) * 1024)>;
+  };
+ };
+};
+
+arduino_i2c: &flexcomm4 {
+ compatible = "nxp,lpc-i2c";
+ clock-frequency = <100000>;
+ #address-cells = <1>;
+ #size-cells = <0>;
+
+ mma8652fc: mma8652fc@1d {
+  compatible = "nxp,fxos8700", "nxp,mma8652fc";
+  reg = <0x1d>;
+  int1-gpios = <&gpio1 19 (1 << 0)>;
+ };
+
+ audio_codec: wm8904@1a {
+  compatible = "wolfson,wm8904";
+  reg = <0x1a>;
+
+  clock-source = "MCLK";
+
+  clocks = <&syscon ((0x12 << 8) | (0x00))>;
+  clock-names = "mclk";
+ };
+};
+
+arduino_serial: &flexcomm2 {
+ compatible = "nxp,lpc-usart";
+ current-speed = <115200>;
+};
+
+arduino_spi: &hs_lspi {};
+
+arduino_gpio: &gpio1 {};
+
+mikrobus_serial: &flexcomm2 {};
+
+mikrobus_spi: &hs_lspi {};
+
+mikrobus_i2c: &flexcomm4 {};
+
+&flexcomm0 {
+ pinctrl-0 = <&pinmux_flexcomm0_usart>;
+ pinctrl-names = "default";
+};
+
+&flexcomm2 {
+ pinctrl-0 = <&pinmux_flexcomm2_usart>;
+ pinctrl-names = "default";
+};
+
+&flexcomm4 {
+ pinctrl-0 = <&pinmux_flexcomm4_i2c>;
+ pinctrl-names = "default";
+};
+
+&flexcomm6 {
+ pinctrl-0 = <&pinmux_flexcomm6_i2s>;
+ pinctrl-names = "default";
+};
+
+&flexcomm7 {
+ pinctrl-0 = <&pinmux_flexcomm7_i2s>;
+ pinctrl-names = "default";
+};
+
+&hs_lspi {
+ pinctrl-0 = <&pinmux_hs_lspi_default>;
+ pinctrl-names = "default";
+};
+
+&sc_timer {
+ pinctrl-0 = <&pinmux_sctimer_default>;
+ pinctrl-names = "default";
+};
+# 11 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts" 2
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/pwm/pwm.h" 1 3 4
+# 12 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts" 2
+# 1 "/home/nd/zephyrproject/zephyr/include/zephyr/dt-bindings/input/input-event-codes.h" 1 3 4
+# 13 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts" 2
+
+/ {
+ model = "NXP LPCXpresso55S69 board";
+ compatible = "nxp,lpc55xxx", "nxp,lpc";
+
+ cpus {
+  /delete-node/ cpu@1;
+ };
+
+ aliases {
+  sw0 = &user_button_1;
+  sw1 = &user_button_2;
+  sw2 = &user_button_3;
+  watchdog0 = &wwdt0;
+
+  pwm-0 = &sc_timer;
+  pwm-led0 = &red_pwm_led;
+  red-pwm-led = &red_pwm_led;
+  accel0 = &mma8652fc;
+  sdhc0 = &sdif;
+  mcuboot-button0 = &user_button_1;
+  rtc = &counter_rtc;
+ };
+
+ chosen {
+  zephyr,sram = &sram0;
+  zephyr,flash = &flash0;
+  zephyr,code-partition = &slot0_partition;
+  zephyr,uart-mcumgr = &flexcomm0;
+  zephyr,code-cpu1-partition = &slot0_ns_partition;
+  zephyr,sram-cpu1-partition = &sram3;
+  zephyr,console = &flexcomm0;
+  zephyr,shell-uart = &flexcomm0;
+  zephyr,entropy = &rng;
+ };
+
+ gpio_keys {
+  compatible = "gpio-keys";
+
+  user_button_1: button_0 {
+   label = "User SW1";
+   gpios = <&gpio0 5 ((0 << 0) | (1 << 4))>;
+   zephyr,code = <11>;
+  };
+
+  user_button_2: button_1 {
+   label = "User SW2";
+   gpios = <&gpio1 18 ((1 << 0) | (1 << 4))>;
+   zephyr,code = <2>;
+  };
+
+  user_button_3: button_2 {
+   label = "User SW3";
+   gpios = <&gpio1 9 ((1 << 0) | (1 << 4))>;
+   zephyr,code = <3>;
+  };
+ };
+
+ pwmleds {
+  compatible = "pwm-leds";
+
+  red_pwm_led: red_pwm_led {
+   pwms = <&sc_timer 0 (((20) * 1000UL) * 1000UL) (0 << 0)>;
+   label = "Red PWM LED";
+   status = "okay";
+  };
+ };
+};
+# 93 "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts"
+&sram0 {
+ compatible = "mmio-sram";
+ reg = <0x20000000 ((192) * 1024)>;
+};
+
+&gpio0 {
+ status = "okay";
+};
+
+&gpio1 {
+ status = "okay";
+};
+
+&green_led {
+ status = "okay";
+};
+
+&red_led {
+ status = "okay";
+};
+
+&flexcomm0 {
+ status = "okay";
+};
+
+&flexcomm4 {
+ status = "okay";
+};
+
+&sdif {
+ status = "okay";
+ pinctrl-0 = <&pinmux_sdif_default>;
+ pinctrl-names = "default";
+
+ mmc {
+  compatible = "zephyr,sdmmc-disk";
+  disk-name = "SD";
+  status = "okay";
+ };
+};
+
+&hs_lspi {
+ status = "okay";
+ cs-gpios = <&gpio1 1 (1 << 0)>;
+};
+
+&wwdt0 {
+ status = "okay";
+};
+
+&adc0 {
+ status = "okay";
+ pinctrl-0 = <&pinmux_lpadc0>;
+ pinctrl-names = "default";
+};
+
+&mailbox0 {
+ status = "okay";
+};
+
+&usbfs {
+ pinctrl-0 = <&pinmux_usbfs>;
+ pinctrl-names = "default";
+};
+
+zephyr_udc0: &usbhs {
+ status = "okay";
+ phy-handle = <&usbphy1>;
+};
+
+zephyr_uhc0: &usbhfs {
+ pinctrl-0 = <&pinmux_usbhfs>;
+ pinctrl-names = "default";
+ status = "okay";
+};
+
+zephyr_uhc1: &usbhhs {
+ pinctrl-0 = <&pinmux_usbhhs>;
+ pinctrl-names = "default";
+ status = "okay";
+ phy-handle = <&usbphy1>;
+};
+
+&usbphy1 {
+ status = "okay";
+ tx-d-cal = <5>;
+ tx-cal-45-dp-ohms = <10>;
+ tx-cal-45-dm-ohms = <10>;
+};
+
+&ctimer0 {
+ status = "okay";
+};
+
+&ctimer1 {
+ status = "okay";
+};
+
+&ctimer2 {
+ status = "okay";
+};
+
+&ctimer3 {
+ status = "okay";
+};
+
+&ctimer4 {
+ status = "okay";
+};
+
+
+i2s0: &flexcomm6 {
+ status = "okay";
+ compatible = "nxp,lpc-i2s";
+ #address-cells = <1>;
+ #size-cells = <0>;
+};
+
+
+i2s1: &flexcomm7 {
+ status = "okay";
+ compatible = "nxp,lpc-i2s";
+ #address-cells = <1>;
+ #size-cells = <0>;
+};
+
+&sc_timer {
+ status = "okay";
+};
+
+&dma0 {
+ status = "okay";
+};
+
+&dma1 {
+ status = "okay";
+};
+
+&mrt_channel0 {
+ status = "okay";
+};
+
+&rtc {
+ status = "okay";
+};
+
+&counter_rtc {
+ status = "okay";
+};
+
+&gint0 {
+ status = "okay";
+};
+
+&gint1 {
+ status = "okay";
+};
+# 0 "<command-line>" 2
+# 1 "/home/nd/zephyrproject/zephyr/misc/empty_file.c"

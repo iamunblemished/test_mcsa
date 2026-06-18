@@ -1,0 +1,1084 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/dts/common/skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;            /* in zephyr/dts/common/skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;               /* in zephyr/dts/common/skeleton.dtsi:11 */
+	model = "NXP LPCXpresso55S69 board"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:15 */
+	compatible = "nxp,lpc55xxx",
+	             "nxp,lpc";              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:16 */
+
+	/* node '/chosen' defined in zephyr/dts/common/skeleton.dtsi:13 */
+	chosen {
+		zephyr,flash-controller = &iap;                   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:25 */
+		zephyr,sram = &sram0;                             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:38 */
+		zephyr,flash = &flash0;                           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:39 */
+		zephyr,code-partition = &slot0_partition;         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:40 */
+		zephyr,uart-mcumgr = &flexcomm0;                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:41 */
+		zephyr,code-cpu1-partition = &slot0_ns_partition; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:42 */
+		zephyr,sram-cpu1-partition = &sram3;              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:43 */
+		zephyr,console = &flexcomm0;                      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:44 */
+		zephyr,shell-uart = &flexcomm0;                   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:45 */
+		zephyr,entropy = &rng;                            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:46 */
+	};
+
+	/* node '/aliases' defined in zephyr/dts/common/skeleton.dtsi:15 */
+	aliases {
+		led0 = &red_led;                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:12 */
+		led1 = &green_led;                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:13 */
+		led2 = &blue_led;                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:14 */
+		spi-8 = &hs_lspi;                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:15 */
+		usart-0 = &flexcomm0;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:16 */
+		sw0 = &user_button_1;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:23 */
+		sw1 = &user_button_2;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:24 */
+		sw2 = &user_button_3;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:25 */
+		watchdog0 = &wwdt0;               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:26 */
+		pwm-0 = &sc_timer;                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:28 */
+		pwm-led0 = &red_pwm_led;          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:29 */
+		red-pwm-led = &red_pwm_led;       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:30 */
+		accel0 = &mma8652fc;              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:31 */
+		sdhc0 = &sdif;                    /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:32 */
+		mcuboot-button0 = &user_button_1; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:33 */
+		rtc = &counter_rtc;               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:34 */
+	};
+
+	/* node '/soc' defined in zephyr/dts/arm/armv8-m.dtsi:6 */
+	soc {
+		#address-cells = < 0x1 >;     /* in zephyr/dts/arm/armv8-m.dtsi:7 */
+		#size-cells = < 0x1 >;        /* in zephyr/dts/arm/armv8-m.dtsi:8 */
+		compatible = "simple-bus";    /* in zephyr/dts/arm/armv8-m.dtsi:9 */
+		interrupt-parent = < &nvic >; /* in zephyr/dts/arm/armv8-m.dtsi:10 */
+		ranges;                       /* in zephyr/dts/arm/armv8-m.dtsi:11 */
+
+		/* node '/soc/interrupt-controller@e000e100' defined in zephyr/dts/arm/armv8-m.dtsi:13 */
+		nvic: interrupt-controller@e000e100 {
+			#address-cells = < 0x1 >;            /* in zephyr/dts/arm/armv8-m.dtsi:14 */
+			compatible = "arm,v8m-nvic";         /* in zephyr/dts/arm/armv8-m.dtsi:15 */
+			reg = < 0xe000e100 0xc00 >;          /* in zephyr/dts/arm/armv8-m.dtsi:16 */
+			interrupt-controller;                /* in zephyr/dts/arm/armv8-m.dtsi:17 */
+			#interrupt-cells = < 0x2 >;          /* in zephyr/dts/arm/armv8-m.dtsi:18 */
+			arm,num-irq-priority-bits = < 0x3 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:564 */
+			phandle = < 0x1 >;                   /* in zephyr/dts/arm/armv8-m.dtsi:10 */
+		};
+
+		/* node '/soc/timer@e000e010' defined in zephyr/dts/arm/armv8-m.dtsi:21 */
+		systick: timer@e000e010 {
+			compatible = "arm,armv8m-systick"; /* in zephyr/dts/arm/armv8-m.dtsi:22 */
+			reg = < 0xe000e010 0x10 >;         /* in zephyr/dts/arm/armv8-m.dtsi:23 */
+		};
+
+		/* node '/soc/sram@14000000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:15 */
+		sram: sram@14000000 {
+			ranges = < 0x4000000 0x14000000 0x20000000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:16 */
+			#address-cells = < 0x1 >;                     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:62 */
+			#size-cells = < 0x1 >;                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:63 */
+
+			/* node '/soc/sram@14000000/memory@4000000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:65 */
+			sramx: memory@4000000 {
+				compatible = "mmio-sram";   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:66 */
+				reg = < 0x4000000 0x8000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:67 */
+			};
+
+			/* node '/soc/sram@14000000/memory@20000000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:78 */
+			sram0: memory@20000000 {
+				compatible = "mmio-sram";     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:94 */
+				reg = < 0x20000000 0x30000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:95 */
+			};
+
+			/* node '/soc/sram@14000000/memory@20010000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:83 */
+			sram1: memory@20010000 {
+				compatible = "mmio-sram";     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:84 */
+				reg = < 0x20010000 0x10000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:85 */
+			};
+
+			/* node '/soc/sram@14000000/memory@20020000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:88 */
+			sram2: memory@20020000 {
+				compatible = "mmio-sram";     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:89 */
+				reg = < 0x20020000 0x10000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:90 */
+			};
+
+			/* node '/soc/sram@14000000/memory@20030000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:93 */
+			sram3: memory@20030000 {
+				compatible = "mmio-sram";     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:94 */
+				reg = < 0x20030000 0x10000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:95 */
+			};
+
+			/* node '/soc/sram@14000000/memory@20040000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:98 */
+			sram4: memory@20040000 {
+				compatible = "mmio-sram";    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:99 */
+				reg = < 0x20040000 0x4000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:100 */
+			};
+		};
+
+		/* node '/soc/peripheral@50000000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:19 */
+		peripheral: peripheral@50000000 {
+			ranges = < 0x0 0x50000000 0x10000000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:20 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:105 */
+			#size-cells = < 0x1 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:106 */
+
+			/* node '/soc/peripheral@50000000/flash-controller@34000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:22 */
+			iap: flash-controller@34000 {
+				ranges = < 0x0 0x10000000 0x3020000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:23 */
+				compatible = "nxp,iap-fmc55";          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:127 */
+				reg = < 0x34000 0x1000 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:128 */
+				#address-cells = < 0x1 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:129 */
+				#size-cells = < 0x1 >;                 /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:130 */
+				status = "okay";                       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x.dtsi:36 */
+
+				/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:133 */
+				flash0: flash@0 {
+					compatible = "soc-nv-flash";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:134 */
+					reg = < 0x0 0x9d800 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:135 */
+					erase-block-size = < 0x200 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:136 */
+					write-block-size = < 0x200 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:137 */
+
+					/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:117 */
+					partitions {
+						compatible = "fixed-partitions"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:118 */
+						#address-cells = < 0x1 >;        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:119 */
+						#size-cells = < 0x1 >;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:120 */
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:122 */
+						boot_partition: partition@0 {
+							label = "mcuboot";    /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:123 */
+							reg = < 0x0 0x8000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:124 */
+							read-only;            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:125 */
+						};
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@8000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:128 */
+						slot0_partition: partition@8000 {
+							label = "image-0";        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:129 */
+							reg = < 0x8000 0x28000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:130 */
+						};
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@30000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:133 */
+						slot0_ns_partition: partition@30000 {
+							label = "image-0-nonsecure"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:134 */
+							reg = < 0x30000 0x18000 >;   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:135 */
+						};
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@48000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:138 */
+						slot1_partition: partition@48000 {
+							label = "image-1";         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:139 */
+							reg = < 0x48000 0x28000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:140 */
+						};
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@70000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:143 */
+						slot1_ns_partition: partition@70000 {
+							label = "image-1-nonsecure"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:144 */
+							reg = < 0x70000 0x18000 >;   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:145 */
+						};
+
+						/* node '/soc/peripheral@50000000/flash-controller@34000/flash@0/partitions/partition@88000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:152 */
+						storage_partition: partition@88000 {
+							label = "storage";        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:153 */
+							reg = < 0x88000 0xc800 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:154 */
+						};
+					};
+				};
+
+				/* node '/soc/peripheral@50000000/flash-controller@34000/flash@9d800' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:140 */
+				flash_reserved: flash@9d800 {
+					compatible = "soc-nv-flash"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:141 */
+					reg = < 0x9d800 0x2400 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:142 */
+					status = "disabled";         /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:143 */
+				};
+
+				/* node '/soc/peripheral@50000000/flash-controller@34000/flash@9fc70' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:146 */
+				uuid: flash@9fc70 {
+					compatible = "nxp,lpc-uid"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:147 */
+					reg = < 0x9fc70 0x10 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:148 */
+				};
+
+				/* node '/soc/peripheral@50000000/flash-controller@34000/flash@3000000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:151 */
+				boot_rom: flash@3000000 {
+					compatible = "soc-nv-flash"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:152 */
+					reg = < 0x3000000 0x20000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:153 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/memory@100000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:108 */
+			usb_sram: memory@100000 {
+				compatible = "zephyr,memory-region",
+				             "mmio-sram";            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:109 */
+				reg = < 0x100000 0x4000 >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:110 */
+				zephyr,memory-region = "USB_SRAM";   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:111 */
+				zephyr,memory-attr = < 0x100000 >;   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:112 */
+			};
+
+			/* node '/soc/peripheral@50000000/syscon@0' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:115 */
+			syscon: syscon@0 {
+				compatible = "nxp,lpc-syscon"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:116 */
+				reg = < 0x0 0x1000 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:117 */
+				#clock-cells = < 0x1 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:118 */
+				phandle = < 0x3 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:256 */
+
+				/* node '/soc/peripheral@50000000/syscon@0/reset' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:120 */
+				reset: reset {
+					compatible = "nxp,lpc-syscon-reset"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:121 */
+					#reset-cells = < 0x1 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:122 */
+					phandle = < 0x2 >;                   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:196 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/iocon@1000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:157 */
+			iocon: iocon@1000 {
+				compatible = "nxp,lpc-iocon";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:158 */
+				reg = < 0x1000 0x100 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:159 */
+				#address-cells = < 0x1 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:160 */
+				#size-cells = < 0x1 >;         /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:161 */
+				ranges = < 0x0 0x1000 0x100 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:162 */
+
+				/* node '/soc/peripheral@50000000/iocon@1000/pinctrl' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:164 */
+				pinctrl: pinctrl {
+					compatible = "nxp,lpc-iocon-pinctrl"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:165 */
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm0_usart' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:12 */
+					pinmux_flexcomm0_usart: pinmux_flexcomm0_usart {
+						phandle = < 0x5 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:198 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm0_usart/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:13 */
+						group0 {
+							pinmux = < 0x1e00001 >,
+							         < 0x1d00001 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:14 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:16 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm2_usart' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:21 */
+					pinmux_flexcomm2_usart: pinmux_flexcomm2_usart {
+						phandle = < 0x6 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:203 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm2_usart/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:22 */
+						group0 {
+							pinmux = < 0x3800001 >,
+							         < 0x1b00001 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:23 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:25 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm4_i2c' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:29 */
+					pinmux_flexcomm4_i2c: pinmux_flexcomm4_i2c {
+						phandle = < 0x7 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:208 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm4_i2c/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:30 */
+						group0 {
+							pinmux = < 0x3400005 >,
+							         < 0x3500005 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:31 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:33 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm6_i2s' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:37 */
+					pinmux_flexcomm6_i2s: pinmux_flexcomm6_i2s {
+						phandle = < 0x9 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:213 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm6_i2s/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:38 */
+						group0 {
+							pinmux = < 0x2d00002 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:39 */
+							bias-pull-up;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:40 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:41 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm7_i2s' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:45 */
+					pinmux_flexcomm7_i2s: pinmux_flexcomm7_i2s {
+						phandle = < 0xa >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:218 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_flexcomm7_i2s/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:46 */
+						group0 {
+							pinmux = < 0x1300007 >,
+							         < 0x1400007 >,
+							         < 0x1500007 >,
+							         < 0x3f00001 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:47 */
+							bias-pull-up;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:51 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:52 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_hs_lspi_default' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:56 */
+					pinmux_hs_lspi_default: pinmux_hs_lspi_default {
+						phandle = < 0xc >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:223 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_hs_lspi_default/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:57 */
+						group0 {
+							pinmux = < 0x2100005 >,
+							         < 0x2200006 >,
+							         < 0x2300006 >,
+							         < 0x1a00009 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:58 */
+							bias-pull-up;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:62 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:63 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_lpadc0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:67 */
+					pinmux_lpadc0: pinmux_lpadc0 {
+						phandle = < 0xd >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:145 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_lpadc0/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:68 */
+						group0 {
+							pinmux = < 0x1780000 >,
+							         < 0x1080000 >,
+							         < 0x2880000 >,
+							         < 0x2980000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:69 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:73 */
+							nxp,analog-mode;        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:74 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_sctimer_default' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:78 */
+					pinmux_sctimer_default: pinmux_sctimer_default {
+						phandle = < 0x12 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:228 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_sctimer_default/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:79 */
+						group0 {
+							pinmux = < 0xf80004 >,
+							         < 0x2400004 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:80 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:82 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_sdif_default' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:87 */
+					pinmux_sdif_default: pinmux_sdif_default {
+						phandle = < 0xb >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:124 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_sdif_default/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:88 */
+						group0 {
+							pinmux = < 0x1800002 >,
+							         < 0x1900002 >,
+							         < 0x1f80002 >,
+							         < 0x700002 >,
+							         < 0x800002 >,
+							         < 0x980002 >,
+							         < 0x2080002 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:89 */
+							slew-rate = "fast";     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:96 */
+						};
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_sdif_default/group1' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:99 */
+						group1 {
+							pinmux = < 0xf80005 >,
+							         < 0x1100002 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:100 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:102 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbfs' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:106 */
+					pinmux_usbfs: pinmux_usbfs {
+						phandle = < 0xe >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:154 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbfs/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:107 */
+						group0 {
+							pinmux = < 0x1600007 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:108 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:109 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbhfs' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:113 */
+					pinmux_usbhfs: pinmux_usbhfs {
+						phandle = < 0x10 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:164 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbhfs/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:114 */
+						group0 {
+							pinmux = < 0x1600007 >,
+							         < 0x1c00007 >,
+							         < 0x2c00004 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:115 */
+							bias-pull-up;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:118 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:119 */
+						};
+					};
+
+					/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbhhs' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:123 */
+					pinmux_usbhhs: pinmux_usbhhs {
+						phandle = < 0x11 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:170 */
+
+						/* node '/soc/peripheral@50000000/iocon@1000/pinctrl/pinmux_usbhhs/group0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:124 */
+						group0 {
+							pinmux = < 0x3e00004 >,
+							         < 0x3d00004 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:125 */
+							bias-pull-up;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:127 */
+							slew-rate = "standard"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69-pinctrl.dtsi:128 */
+						};
+					};
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/gpio@8c000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:169 */
+			gpio: gpio@8c000 {
+				compatible = "nxp,lpc-gpio"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:170 */
+				reg = < 0x8c000 0x2488 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:171 */
+				#address-cells = < 0x1 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:172 */
+				#size-cells = < 0x0 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:173 */
+
+				/* node '/soc/peripheral@50000000/gpio@8c000/gpio@0' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:175 */
+				gpio0: gpio@0 {
+					compatible = "nxp,lpc-gpio-port"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:176 */
+					reg = < 0x0 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:177 */
+					int-source = "pint";              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:178 */
+					gpio-controller;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:179 */
+					#gpio-cells = < 0x2 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:180 */
+					status = "okay";                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:99 */
+					phandle = < 0x14 >;               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:46 */
+				};
+
+				/* node '/soc/peripheral@50000000/gpio@8c000/gpio@1' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:183 */
+				gpio1: arduino_gpio: gpio@1 {
+					compatible = "nxp,lpc-gpio-port"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:184 */
+					reg = < 0x1 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:185 */
+					int-source = "pint";              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:186 */
+					gpio-controller;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:187 */
+					#gpio-cells = < 0x2 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:188 */
+					status = "okay";                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:103 */
+					phandle = < 0x8 >;                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:168 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/gint@2000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:192 */
+			gint0: gint@2000 {
+				compatible = "nxp,gint";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:193 */
+				reg = < 0x2000 0x1000 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:194 */
+				interrupts = < 0x2 0x2 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:195 */
+				resets = < &reset 0x13 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:196 */
+				status = "okay";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:244 */
+			};
+
+			/* node '/soc/peripheral@50000000/gint@3000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:200 */
+			gint1: gint@3000 {
+				compatible = "nxp,gint";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:201 */
+				reg = < 0x3000 0x1000 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:202 */
+				interrupts = < 0x3 0x2 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:203 */
+				resets = < &reset 0x13 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:204 */
+				status = "okay";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:248 */
+			};
+
+			/* node '/soc/peripheral@50000000/pint@4000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:208 */
+			pint: pint@4000 {
+				compatible = "nxp,pint";    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:209 */
+				reg = < 0x4000 0x1000 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:210 */
+				interrupt-controller;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:211 */
+				#interrupt-cells = < 0x1 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:212 */
+				#address-cells = < 0x0 >;   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:213 */
+				interrupts = < 0x4 0x2 >,
+				             < 0x5 0x2 >,
+				             < 0x6 0x2 >,
+				             < 0x7 0x2 >,
+				             < 0x20 0x2 >,
+				             < 0x21 0x2 >,
+				             < 0x22 0x2 >,
+				             < 0x23 0x2 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:214 */
+				num-lines = < 0x8 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:216 */
+				num-inputs = < 0x40 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:217 */
+			};
+
+			/* node '/soc/peripheral@50000000/dma-controller@82000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:220 */
+			dma0: dma-controller@82000 {
+				compatible = "nxp,lpc-dma";                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:221 */
+				reg = < 0x82000 0x1000 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:222 */
+				interrupts = < 0x1 0x0 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:223 */
+				dma-channels = < 0x17 >;                     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:224 */
+				nxp,dma-num-of-otrigs = < 0x4 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:225 */
+				nxp,dma-otrig-base-address = < 0x16000000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:226 */
+				nxp,dma-itrig-base-address = < 0xe00000f >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:227 */
+				#dma-cells = < 0x1 >;                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:229 */
+				status = "okay";                             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:224 */
+				phandle = < 0x4 >;                           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:258 */
+			};
+
+			/* node '/soc/peripheral@50000000/dma-controller@a7000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:232 */
+			dma1: dma-controller@a7000 {
+				compatible = "nxp,lpc-dma";                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:233 */
+				reg = < 0xa7000 0x1000 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:234 */
+				interrupts = < 0x3a 0x0 >;                   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:235 */
+				dma-channels = < 0xa >;                      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:236 */
+				nxp,dma-num-of-otrigs = < 0x4 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:237 */
+				nxp,dma-otrig-base-address = < 0x24000002 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:238 */
+				nxp,dma-itrig-base-address = < 0x20000008 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:239 */
+				#dma-cells = < 0x1 >;                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:241 */
+				status = "okay";                             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:228 */
+			};
+
+			/* node '/soc/peripheral@50000000/mailbox@8b000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:244 */
+			mailbox0: mailbox@8b000 {
+				compatible = "nxp,lpc-mailbox"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:245 */
+				reg = < 0x8b000 0xec >;         /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:246 */
+				interrupts = < 0x1f 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:247 */
+				resets = < &reset 0x1a >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:248 */
+				status = "okay";                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:150 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@86000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:252 */
+			flexcomm0: flexcomm@86000 {
+				reg = < 0x86000 0x1000 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:254 */
+				interrupts = < 0xe 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:255 */
+				clocks = < &syscon 0x100 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:256 */
+				resets = < &reset 0x1000b >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:257 */
+				dmas = < &dma0 0x4 >,
+				       < &dma0 0x5 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:258 */
+				dma-names = "rx",
+				            "tx";                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:259 */
+				compatible = "nxp,lpc-usart";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:112 */
+				current-speed = < 0x1c200 >;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:113 */
+				pinctrl-0 = < &pinmux_flexcomm0_usart >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:198 */
+				pinctrl-names = "default";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:199 */
+				status = "okay";                         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:115 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@87000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:263 */
+			flexcomm1: flexcomm@87000 {
+				compatible = "nxp,lpc-flexcomm"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:264 */
+				reg = < 0x87000 0x1000 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:265 */
+				interrupts = < 0xf 0x0 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:266 */
+				clocks = < &syscon 0x101 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:267 */
+				resets = < &reset 0x1000c >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:268 */
+				dmas = < &dma0 0x6 &dma0 0x7 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:269 */
+				dma-names = "rx",
+				            "tx";                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:270 */
+				status = "disabled";             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:271 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@88000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:274 */
+			flexcomm2: arduino_serial: mikrobus_serial: flexcomm@88000 {
+				reg = < 0x88000 0x1000 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:276 */
+				interrupts = < 0x10 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:277 */
+				clocks = < &syscon 0x102 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:278 */
+				resets = < &reset 0x1000d >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:279 */
+				dmas = < &dma0 0xa &dma0 0xb >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:280 */
+				dma-names = "rx",
+				            "tx";                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:281 */
+				status = "disabled";                     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:282 */
+				compatible = "nxp,lpc-usart";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:183 */
+				current-speed = < 0x1c200 >;             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:184 */
+				pinctrl-0 = < &pinmux_flexcomm2_usart >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:203 */
+				pinctrl-names = "default";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:204 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@89000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:285 */
+			flexcomm3: flexcomm@89000 {
+				compatible = "nxp,lpc-flexcomm"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:286 */
+				reg = < 0x89000 0x1000 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:287 */
+				interrupts = < 0x11 0x0 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:288 */
+				clocks = < &syscon 0x103 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:289 */
+				resets = < &reset 0x1000e >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:290 */
+				dmas = < &dma0 0x8 &dma0 0x9 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:291 */
+				dma-names = "rx",
+				            "tx";                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:292 */
+				status = "disabled";             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:293 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@8a000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:296 */
+			flexcomm4: arduino_i2c: mikrobus_i2c: flexcomm@8a000 {
+				reg = < 0x8a000 0x1000 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:298 */
+				interrupts = < 0x12 0x0 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:299 */
+				clocks = < &syscon 0x104 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:300 */
+				resets = < &reset 0x1000f >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:301 */
+				dmas = < &dma0 0xc &dma0 0xd >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:302 */
+				dma-names = "rx",
+				            "tx";                      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:303 */
+				compatible = "nxp,lpc-i2c";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:160 */
+				clock-frequency = < 0x186a0 >;         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:161 */
+				#address-cells = < 0x1 >;              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:162 */
+				#size-cells = < 0x0 >;                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:163 */
+				pinctrl-0 = < &pinmux_flexcomm4_i2c >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:208 */
+				pinctrl-names = "default";             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:209 */
+				status = "okay";                       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:119 */
+
+				/* node '/soc/peripheral@50000000/flexcomm@8a000/mma8652fc@1d' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:165 */
+				mma8652fc: mma8652fc@1d {
+					compatible = "nxp,fxos8700",
+					             "nxp,mma8652fc";     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:166 */
+					reg = < 0x1d >;                   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:167 */
+					int1-gpios = < &gpio1 0x13 0x1 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:168 */
+				};
+
+				/* node '/soc/peripheral@50000000/flexcomm@8a000/wm8904@1a' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:171 */
+				audio_codec: wm8904@1a {
+					compatible = "wolfson,wm8904"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:172 */
+					reg = < 0x1a >;                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:173 */
+					clock-source = "MCLK";         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:175 */
+					clocks = < &syscon 0x1200 >;   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:177 */
+					clock-names = "mclk";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:178 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@96000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:307 */
+			flexcomm5: flexcomm@96000 {
+				compatible = "nxp,lpc-flexcomm"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:308 */
+				reg = < 0x96000 0x1000 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:309 */
+				interrupts = < 0x13 0x0 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:310 */
+				clocks = < &syscon 0x105 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:311 */
+				resets = < &reset 0x10010 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:312 */
+				dmas = < &dma0 0xe &dma0 0xf >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:313 */
+				dma-names = "rx",
+				            "tx";                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:314 */
+				status = "disabled";             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:315 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@97000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:318 */
+			flexcomm6: i2s0: flexcomm@97000 {
+				reg = < 0x97000 0x1000 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:320 */
+				interrupts = < 0x14 0x0 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:321 */
+				clocks = < &syscon 0x106 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:322 */
+				resets = < &reset 0x10011 >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:323 */
+				dmas = < &dma0 0x10 &dma0 0x11 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:324 */
+				dma-names = "rx",
+				            "tx";                      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:325 */
+				pinctrl-0 = < &pinmux_flexcomm6_i2s >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:213 */
+				pinctrl-names = "default";             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:214 */
+				status = "okay";                       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:205 */
+				compatible = "nxp,lpc-i2s";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:206 */
+				#address-cells = < 0x1 >;              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:207 */
+				#size-cells = < 0x0 >;                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:208 */
+			};
+
+			/* node '/soc/peripheral@50000000/flexcomm@98000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:329 */
+			flexcomm7: i2s1: flexcomm@98000 {
+				reg = < 0x98000 0x1000 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:331 */
+				interrupts = < 0x15 0x0 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:332 */
+				clocks = < &syscon 0x107 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:333 */
+				resets = < &reset 0x10012 >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:334 */
+				dmas = < &dma0 0x12 &dma0 0x13 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:335 */
+				dma-names = "rx",
+				            "tx";                      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:336 */
+				pinctrl-0 = < &pinmux_flexcomm7_i2s >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:218 */
+				pinctrl-names = "default";             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:219 */
+				status = "okay";                       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:213 */
+				compatible = "nxp,lpc-i2s";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:214 */
+				#address-cells = < 0x1 >;              /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:215 */
+				#size-cells = < 0x0 >;                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:216 */
+			};
+
+			/* node '/soc/peripheral@50000000/sdif@9b000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:340 */
+			sdif: sdif@9b000 {
+				compatible = "nxp,lpc-sdif";          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:341 */
+				reg = < 0x9b000 0x1000 >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:342 */
+				interrupts = < 0x2a 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:343 */
+				clocks = < &syscon 0x500 >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:344 */
+				status = "okay";                      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:123 */
+				pinctrl-0 = < &pinmux_sdif_default >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:124 */
+				pinctrl-names = "default";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:125 */
+
+				/* node '/soc/peripheral@50000000/sdif@9b000/mmc' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:127 */
+				mmc {
+					compatible = "zephyr,sdmmc-disk"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:128 */
+					disk-name = "SD";                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:129 */
+					status = "okay";                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:130 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/spi@9f000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:348 */
+			hs_lspi: arduino_spi: mikrobus_spi: spi@9f000 {
+				compatible = "nxp,lpc-spi";              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:349 */
+				reg = < 0x9f000 0x1000 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:358 */
+				interrupts = < 0x3b 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:359 */
+				clocks = < &syscon 0x10e >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:360 */
+				resets = < &reset 0x2001c >;             /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:361 */
+				dmas = < &dma0 0x2 &dma0 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:362 */
+				dma-names = "rx",
+				            "tx";                        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:363 */
+				#address-cells = < 0x1 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:365 */
+				#size-cells = < 0x0 >;                   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:366 */
+				pinctrl-0 = < &pinmux_hs_lspi_default >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:223 */
+				pinctrl-names = "default";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:224 */
+				status = "okay";                         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:135 */
+				cs-gpios = < &gpio1 0x1 0x1 >;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:136 */
+			};
+
+			/* node '/soc/peripheral@50000000/rng@3a000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:369 */
+			rng: rng@3a000 {
+				compatible = "nxp,lpc-rng"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:370 */
+				reg = < 0x3a000 0x1000 >;   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:371 */
+				status = "okay";            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:372 */
+			};
+
+			/* node '/soc/peripheral@50000000/watchdog@c000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:375 */
+			wwdt0: watchdog@c000 {
+				compatible = "nxp,lpc-wwdt"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:376 */
+				reg = < 0xc000 0x1000 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:377 */
+				clocks = < &syscon 0x2600 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:378 */
+				interrupts = < 0x0 0x0 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:379 */
+				clk-divider = < 0x1 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:381 */
+				status = "okay";             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:140 */
+			};
+
+			/* node '/soc/peripheral@50000000/adc@a0000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:384 */
+			adc0: adc@a0000 {
+				compatible = "nxp,lpc-lpadc";   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:385 */
+				reg = < 0xa0000 0x1000 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:386 */
+				interrupts = < 0x16 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:387 */
+				clk-divider = < 0x8 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:389 */
+				clk-source = < 0x0 >;           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:390 */
+				voltage-ref = < 0x1 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:391 */
+				calibration-average = < 0x80 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:392 */
+				power-level = < 0x0 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:393 */
+				offset-value-a = < 0xa >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:394 */
+				offset-value-b = < 0xa >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:395 */
+				#io-channel-cells = < 0x1 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:396 */
+				clocks = < &syscon 0xf00 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:397 */
+				status = "okay";                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:144 */
+				pinctrl-0 = < &pinmux_lpadc0 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:145 */
+				pinctrl-names = "default";      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:146 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbfs@84000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:400 */
+			usbfs: usbfs@84000 {
+				compatible = "nxp,lpcip3511";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:401 */
+				reg = < 0x84000 0x1000 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:402 */
+				interrupts = < 0x1c 0x1 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:403 */
+				num-bidir-endpoints = < 0x5 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:404 */
+				maximum-speed = "full-speed";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:405 */
+				status = "disabled";           /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:406 */
+				pinctrl-0 = < &pinmux_usbfs >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:154 */
+				pinctrl-names = "default";     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:155 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbhs@94000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:409 */
+			usbhs: zephyr_udc0: usbhs@94000 {
+				compatible = "nxp,lpcip3511";  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:410 */
+				reg = < 0x94000 0x1000 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:411 */
+				interrupts = < 0x2f 0x1 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:412 */
+				num-bidir-endpoints = < 0x6 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:413 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:159 */
+				phy-handle = < &usbphy1 >;     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:160 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbhfs@a2000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:417 */
+			usbhfs: zephyr_uhc0: usbhfs@a2000 {
+				compatible = "nxp,uhc-ohci";    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:418 */
+				reg = < 0xa2000 0x1000 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:419 */
+				interrupts = < 0x1c 0x1 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:420 */
+				maximum-speed = "full-speed";   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:421 */
+				pinctrl-0 = < &pinmux_usbhfs >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:164 */
+				pinctrl-names = "default";      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:165 */
+				status = "okay";                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:166 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbhhs@a3000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:425 */
+			usbhhs: zephyr_uhc1: usbhhs@a3000 {
+				compatible = "nxp,uhc-ip3516hs"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:426 */
+				reg = < 0xa3000 0x1000 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:427 */
+				interrupts = < 0x2f 0x1 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:428 */
+				pinctrl-0 = < &pinmux_usbhhs >;  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:170 */
+				pinctrl-names = "default";       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:171 */
+				status = "okay";                 /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:172 */
+				phy-handle = < &usbphy1 >;       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:173 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbphy@38000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:432 */
+			usbphy1: usbphy@38000 {
+				compatible = "nxp,usbphy";   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:433 */
+				reg = < 0x38000 0x1000 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:434 */
+				status = "okay";             /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:177 */
+				tx-d-cal = < 0x5 >;          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:178 */
+				tx-cal-45-dp-ohms = < 0xa >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:179 */
+				tx-cal-45-dm-ohms = < 0xa >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:180 */
+				phandle = < 0xf >;           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:160 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctimer@8000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:438 */
+			ctimer0: ctimer@8000 {
+				compatible = "nxp,lpc-ctimer"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:439 */
+				reg = < 0x8000 0x1000 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:440 */
+				interrupts = < 0xa 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:441 */
+				clk-source = < 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:443 */
+				clocks = < &syscon 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:444 */
+				mode = < 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:445 */
+				input = < 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:446 */
+				prescale = < 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:447 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:184 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctimer@9000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:450 */
+			ctimer1: ctimer@9000 {
+				compatible = "nxp,lpc-ctimer"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:451 */
+				reg = < 0x9000 0x1000 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:452 */
+				interrupts = < 0xb 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:453 */
+				clk-source = < 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:455 */
+				clocks = < &syscon 0x1 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:456 */
+				mode = < 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:457 */
+				input = < 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:458 */
+				prescale = < 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:459 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:188 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctimer@28000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:462 */
+			ctimer2: ctimer@28000 {
+				compatible = "nxp,lpc-ctimer"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:463 */
+				reg = < 0x28000 0x1000 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:464 */
+				interrupts = < 0x24 0x0 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:465 */
+				clk-source = < 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:467 */
+				clocks = < &syscon 0x2 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:468 */
+				mode = < 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:469 */
+				input = < 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:470 */
+				prescale = < 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:471 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:192 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctimer@29000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:474 */
+			ctimer3: ctimer@29000 {
+				compatible = "nxp,lpc-ctimer"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:475 */
+				reg = < 0x29000 0x1000 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:476 */
+				interrupts = < 0xd 0x0 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:477 */
+				clk-source = < 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:479 */
+				clocks = < &syscon 0x3 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:480 */
+				mode = < 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:481 */
+				input = < 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:482 */
+				prescale = < 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:483 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:196 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctimer@2a000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:486 */
+			ctimer4: ctimer@2a000 {
+				compatible = "nxp,lpc-ctimer"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:487 */
+				reg = < 0x2a000 0x1000 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:488 */
+				interrupts = < 0x25 0x0 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:489 */
+				clk-source = < 0x3 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:491 */
+				clocks = < &syscon 0x4 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:492 */
+				mode = < 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:493 */
+				input = < 0x0 >;               /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:494 */
+				prescale = < 0x0 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:495 */
+				status = "okay";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:200 */
+			};
+
+			/* node '/soc/peripheral@50000000/pwm@85000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:498 */
+			sc_timer: pwm@85000 {
+				compatible = "nxp,sctimer-pwm";          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:499 */
+				reg = < 0x85000 0x1000 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:500 */
+				interrupts = < 0xc 0x0 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:501 */
+				clocks = < &syscon 0x900 >;              /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:503 */
+				prescaler = < 0x2 >;                     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:504 */
+				#pwm-cells = < 0x3 >;                    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:505 */
+				pinctrl-0 = < &pinmux_sctimer_default >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:228 */
+				pinctrl-names = "default";               /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:229 */
+				status = "okay";                         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:220 */
+				phandle = < 0x15 >;                      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:75 */
+			};
+
+			/* node '/soc/peripheral@50000000/rtc@2c000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:508 */
+			rtc: rtc@2c000 {
+				compatible = "nxp,lpc-rtc"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:509 */
+				reg = < 0x2c000 0x1000 >;   /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:510 */
+				interrupts = < 0x1d 0x0 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:511 */
+				status = "okay";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:236 */
+
+				/* node '/soc/peripheral@50000000/rtc@2c000/rtc_highres' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:514 */
+				rtc_highres: rtc_highres {
+					compatible = "nxp,lpc-rtc-highres"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:515 */
+					status = "disabled";                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:516 */
+				};
+
+				/* node '/soc/peripheral@50000000/rtc@2c000/counter_rtc' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:519 */
+				counter_rtc: counter_rtc {
+					compatible = "zephyr,rtc-counter"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:520 */
+					alarms-count = < 0x1 >;            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:521 */
+					status = "okay";                   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:240 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/mrt@d000' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:526 */
+			mrt: mrt@d000 {
+				compatible = "nxp,mrt";      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:527 */
+				reg = < 0xd000 0x100 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:528 */
+				interrupts = < 0x9 0x0 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:529 */
+				num-channels = < 0x4 >;      /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:530 */
+				num-bits = < 0x18 >;         /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:531 */
+				clocks = < &syscon 0xb00 >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:532 */
+				resets = < &reset 0x10000 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:533 */
+				#address-cells = < 0x1 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:534 */
+				#size-cells = < 0x0 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:535 */
+
+				/* node '/soc/peripheral@50000000/mrt@d000/mrt_channel@0' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:537 */
+				mrt_channel0: mrt_channel@0 {
+					compatible = "nxp,mrt-channel"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:538 */
+					reg = < 0x0 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:539 */
+					status = "okay";                /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:232 */
+				};
+
+				/* node '/soc/peripheral@50000000/mrt@d000/mrt_channel@1' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:543 */
+				mrt_channel1: mrt_channel@1 {
+					compatible = "nxp,mrt-channel"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:544 */
+					reg = < 0x1 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:545 */
+					status = "disabled";            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:546 */
+				};
+
+				/* node '/soc/peripheral@50000000/mrt@d000/mrt_channel@2' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:549 */
+				mrt_channel2: mrt_channel@2 {
+					compatible = "nxp,mrt-channel"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:550 */
+					reg = < 0x2 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:551 */
+					status = "disabled";            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:552 */
+				};
+
+				/* node '/soc/peripheral@50000000/mrt@d000/mrt_channel@3' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:555 */
+				mrt_channel3: mrt_channel@3 {
+					compatible = "nxp,mrt-channel"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:556 */
+					reg = < 0x3 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:557 */
+					status = "disabled";            /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:558 */
+				};
+			};
+		};
+	};
+
+	/* node '/cpus' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:28 */
+	cpus: cpus {
+		#address-cells = < 0x1 >; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:29 */
+		#size-cells = < 0x0 >;    /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:30 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:32 */
+		cpu@0 {
+			compatible = "arm,cortex-m33f"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:33 */
+			reg = < 0x0 >;                  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:34 */
+			#address-cells = < 0x1 >;       /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:35 */
+			#size-cells = < 0x1 >;          /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:36 */
+			cpu-power-states = < &sleep >;  /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:37 */
+
+			/* node '/cpus/cpu@0/mpu@e000ed90' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:39 */
+			mpu: mpu@e000ed90 {
+				compatible = "arm,armv8m-mpu"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:40 */
+				reg = < 0xe000ed90 0x40 >;     /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:41 */
+			};
+		};
+
+		/* node '/cpus/power-states' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:50 */
+		power-states {
+
+			/* node '/cpus/power-states/sleep' defined in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:51 */
+			sleep: sleep {
+				compatible = "zephyr,power-state"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:52 */
+				power-state-name = "runtime-idle"; /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:53 */
+				min-residency-us = < 0x4 >;        /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:54 */
+				exit-latency-us = < 0x4 >;         /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:55 */
+				phandle = < 0x13 >;                /* in zephyr/dts/arm/nxp/lpc/nxp_lpc55S6x_common.dtsi:37 */
+			};
+		};
+	};
+
+	/* node '/leds' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:19 */
+	leds {
+		compatible = "gpio-leds"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:20 */
+
+		/* node '/leds/led_1' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:22 */
+		green_led: led_1 {
+			gpios = < &gpio1 0x7 0x1 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:23 */
+			label = "User LD2";         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:24 */
+			status = "okay";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:107 */
+		};
+
+		/* node '/leds/led_2' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:28 */
+		blue_led: led_2 {
+			gpios = < &gpio1 0x4 0x1 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:29 */
+			label = "User LD3";         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:30 */
+			status = "disabled";        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:31 */
+		};
+
+		/* node '/leds/led_3' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:34 */
+		red_led: led_3 {
+			gpios = < &gpio1 0x6 0x1 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:35 */
+			label = "User LD4";         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:36 */
+			status = "okay";            /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:111 */
+		};
+	};
+
+	/* node '/mikrobus-connector' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:41 */
+	mikrobus_header: mikrobus-connector {
+		compatible = "mikro-bus";                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:42 */
+		#gpio-cells = < 0x2 >;                     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:43 */
+		gpio-map-mask = < 0xffffffff 0xffffffc0 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:44 */
+		gpio-map-pass-thru = < 0x0 0x3f >;         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:45 */
+		gpio-map = < 0x0 0x0 &gpio0 0x10 0x0 >,
+		           < 0x2 0x0 &gpio1 0x1 0x0 >,
+		           < 0x3 0x0 &gpio1 0x2 0x0 >,
+		           < 0x4 0x0 &gpio1 0x3 0x0 >,
+		           < 0x5 0x0 &gpio0 0x1a 0x0 >,
+		           < 0x6 0x0 &gpio1 0x5 0x0 >,
+		           < 0x7 0x0 &gpio1 0x12 0x0 >,
+		           < 0x8 0x0 &gpio1 0x18 0x0 >,
+		           < 0x9 0x0 &gpio0 0x1b 0x0 >,
+		           < 0xa 0x0 &gpio1 0x14 0x0 >,
+		           < 0xb 0x0 &gpio1 0x15 0x0 >;    /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:46 */
+	};
+
+	/* node '/arduino-connector' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:64 */
+	arduino_header: arduino-connector {
+		compatible = "arduino-header-r3";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:65 */
+		#gpio-cells = < 0x2 >;                     /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:66 */
+		gpio-map-mask = < 0xffffffff 0xffffffc0 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:67 */
+		gpio-map-pass-thru = < 0x0 0x3f >;         /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:68 */
+		gpio-map = < 0x0 0x0 &gpio0 0x10 0x0 >,
+		           < 0x1 0x0 &gpio0 0x17 0x0 >,
+		           < 0x2 0x0 &gpio0 0x0 0x0 >,
+		           < 0x3 0x0 &gpio1 0x1f 0x0 >,
+		           < 0x4 0x0 &gpio0 0xd 0x0 >,
+		           < 0x5 0x0 &gpio0 0xe 0x0 >,
+		           < 0x6 0x0 &gpio1 0x18 0x0 >,
+		           < 0x7 0x0 &gpio0 0x1b 0x0 >,
+		           < 0x8 0x0 &gpio0 0xf 0x0 >,
+		           < 0x9 0x0 &gpio1 0x6 0x0 >,
+		           < 0xa 0x0 &gpio1 0x7 0x0 >,
+		           < 0xb 0x0 &gpio1 0x4 0x0 >,
+		           < 0xc 0x0 &gpio1 0xa 0x0 >,
+		           < 0xd 0x0 &gpio1 0x9 0x0 >,
+		           < 0xe 0x0 &gpio1 0x8 0x0 >,
+		           < 0xf 0x0 &gpio1 0x5 0x0 >,
+		           < 0x10 0x0 &gpio1 0x1 0x0 >,
+		           < 0x11 0x0 &gpio0 0x1a 0x0 >,
+		           < 0x12 0x0 &gpio1 0x3 0x0 >,
+		           < 0x13 0x0 &gpio1 0x2 0x0 >,
+		           < 0x14 0x0 &gpio1 0x15 0x0 >,
+		           < 0x15 0x0 &gpio1 0x14 0x0 >;   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:69 */
+	};
+
+	/* node '/reserved-memory' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:93 */
+	reserved-memory {
+		#address-cells = < 0x1 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:94 */
+		#size-cells = < 0x1 >;    /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:95 */
+		ranges;                   /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:96 */
+
+		/* node '/reserved-memory/partition@20000000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:99 */
+		secure_ram: partition@20000000 {
+			label = "secure-memory";      /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:100 */
+			reg = < 0x20000000 0x22000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:101 */
+		};
+
+		/* node '/reserved-memory/partition@20022000' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:104 */
+		non_secure_ram: partition@20022000 {
+			label = "non-secure-memory";  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:105 */
+			reg = < 0x20022000 0x22000 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69.dtsi:106 */
+		};
+	};
+
+	/* node '/gpio_keys' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:49 */
+	gpio_keys {
+		compatible = "gpio-keys"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:50 */
+
+		/* node '/gpio_keys/button_0' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:52 */
+		user_button_1: button_0 {
+			label = "User SW1";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:53 */
+			gpios = < &gpio0 0x5 0x10 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:54 */
+			zephyr,code = < 0xb >;       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:55 */
+		};
+
+		/* node '/gpio_keys/button_1' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:58 */
+		user_button_2: button_1 {
+			label = "User SW2";           /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:59 */
+			gpios = < &gpio1 0x12 0x11 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:60 */
+			zephyr,code = < 0x2 >;        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:61 */
+		};
+
+		/* node '/gpio_keys/button_2' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:64 */
+		user_button_3: button_2 {
+			label = "User SW3";          /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:65 */
+			gpios = < &gpio1 0x9 0x11 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:66 */
+			zephyr,code = < 0x3 >;       /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:67 */
+		};
+	};
+
+	/* node '/pwmleds' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:71 */
+	pwmleds {
+		compatible = "pwm-leds"; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:72 */
+
+		/* node '/pwmleds/red_pwm_led' defined in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:74 */
+		red_pwm_led: red_pwm_led {
+			pwms = < &sc_timer 0x0 0x1312d00 0x0 >; /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:75 */
+			label = "Red PWM LED";                  /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:76 */
+			status = "okay";                        /* in zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts:77 */
+		};
+	};
+};

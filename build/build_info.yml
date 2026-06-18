@@ -1,0 +1,58 @@
+cmake:
+  application:
+    configuration-dir: '/home/nd/zephyrproject/tinyml_node'
+    source-dir: '/home/nd/zephyrproject/tinyml_node'
+  board:
+    name: 'lpcxpresso55s69'
+    path:
+     - '/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69'
+    qualifiers: 'lpc55s69/cpu0'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/nd/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0.dts'
+    include-dirs:
+     - '/home/nd/zephyrproject/modules/hal/ambiq/dts'
+     - '/home/nd/zephyrproject/modules/hal/atmel/include'
+     - '/home/nd/zephyrproject/modules/hal/bouffalolab/include'
+     - '/home/nd/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/home/nd/zephyrproject/modules/hal/gigadevice/include'
+     - '/home/nd/zephyrproject/modules/hal/microchip/include'
+     - '/home/nd/zephyrproject/modules/hal/microchip/dts'
+     - '/home/nd/zephyrproject/modules/hal/nuvoton/dts'
+     - '/home/nd/zephyrproject/modules/hal/nxp/dts'
+     - '/home/nd/zephyrproject/modules/hal/stm32/dts'
+     - '/home/nd/zephyrproject/modules/hal/ti/dts'
+     - '/home/nd/zephyrproject/zephyr/include'
+     - '/home/nd/zephyrproject/zephyr/include/zephyr'
+     - '/home/nd/zephyrproject/zephyr/dts/common'
+     - '/home/nd/zephyrproject/zephyr/dts/vendor'
+     - '/home/nd/zephyrproject/zephyr/dts/rx'
+     - '/home/nd/zephyrproject/zephyr/dts/x86'
+     - '/home/nd/zephyrproject/zephyr/dts/xtensa'
+     - '/home/nd/zephyrproject/zephyr/dts/sparc'
+     - '/home/nd/zephyrproject/zephyr/dts/riscv'
+     - '/home/nd/zephyrproject/zephyr/dts/posix'
+     - '/home/nd/zephyrproject/zephyr/dts/arm64'
+     - '/home/nd/zephyrproject/zephyr/dts/arm'
+     - '/home/nd/zephyrproject/zephyr/dts/arc'
+     - '/home/nd/zephyrproject/zephyr/dts'
+  kconfig:
+    files:
+     - '/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/lpcxpresso55s69_lpc55s69_cpu0_defconfig'
+     - '/home/nd/zephyrproject/tinyml_node/prj.conf'
+    user-files:
+     - '/home/nd/zephyrproject/tinyml_node/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/nd/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.4.99'
+    zephyr-base: '/home/nd/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/nd/zephyrproject/.venv/bin/west build -b lpcxpresso55s69/lpc55s69/cpu0'
+  topdir: '/home/nd/zephyrproject'
+  version: '1.5.0'

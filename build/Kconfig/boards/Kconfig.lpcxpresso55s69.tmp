@@ -1,0 +1,2 @@
+# Load board Kconfig descriptions.
+osource "/home/nd/zephyrproject/zephyr/boards/nxp/lpcxpresso55s69/Kconfig.lpcxpresso55s69"
