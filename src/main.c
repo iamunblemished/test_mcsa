@@ -52,7 +52,7 @@ void uart_cb(const struct device *dev, void *user_data)
 
         /* When the 1-second payload buffer is exactly full */
         if (rx_ptr >= PAYLOAD_SIZE) {
-            float windowed_data[PAYLOAD_SIZE];
+            static float windowed_data[PAYLOAD_SIZE];
 
             /* 1. Remove 8-bit DC Offset and Apply the Hann Window */
             for(int i = 0; i < PAYLOAD_SIZE; i++) {
@@ -89,17 +89,19 @@ void uart_cb(const struct device *dev, void *user_data)
 
 int main(void)
 {
-    /* Pre-compute the math before starting the hardware listeners */
-    init_hann_window();
+    /* 1. Say hello immediately before doing ANYTHING else */
+    printk("LPC55S69 Startup MVP Pipeline Booted.\n");
 
+    /* 2. Now attempt the heavy math */
+    init_hann_window();
+    printk("Hann Window Pre-Computed. Waiting for Simulink Data...\n");
+
+    /* 3. Setup hardware */
     if (!device_is_ready(uart_dev)) return 0;
     uart_irq_callback_set(uart_dev, uart_cb);
     uart_irq_rx_enable(uart_dev);
     
-    printk("LPC55S69 Startup MVP Pipeline Booted.\n");
-    printk("Hann Window Pre-Computed. Waiting for Simulink Data...\n");
-    
-    /* Put the Cortex-M33 to sleep and let the interrupts do the heavy lifting */
+    /* 4. Sleep */
     while (1) { 
         k_sleep(K_MSEC(1000)); 
     }

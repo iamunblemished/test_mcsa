@@ -536,11 +536,11 @@
     "CONFIG_MAIN_STACK_SIZE",
     "y",
     "int",
-    "1024",
-    "default",
+    "4096",
+    "assign",
     [
-      "/home/nd/zephyrproject/zephyr/kernel/Kconfig",
-      129
+      "/home/nd/zephyrproject/tinyml_node/prj.conf",
+      10
     ]
   ],
   [
